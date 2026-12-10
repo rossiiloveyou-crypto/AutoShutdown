@@ -1,0 +1,7 @@
+AutoShutdown.exe
+*.log
+verification-result.txt
+dist/
+release-notes.md
+package-release.ps1
+__pycache__/
