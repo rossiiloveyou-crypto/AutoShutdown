@@ -476,17 +476,19 @@ namespace AutoShutdown
         private void Arrange()
         {
             int w = ClientSize.Width, h = ClientSize.Height;
-            float clockSize = Math.Max(26, Math.Min(148, w / 9.5f));
-            ReplaceFont(clock, new Font("Consolas", clockSize, FontStyle.Bold));
-            ReplaceFont(caption, new Font("Microsoft YaHei UI", fullscreen ? 13 : 10));
-            ReplaceFont(prompt, new Font("Microsoft YaHei UI", fullscreen ? Math.Max(16, Math.Min(26, w / 60f)) : 12));
+            float promptSize = fullscreen ? Math.Max(32, Math.Min(64, Math.Min(w / 24f, h / 13f))) : 22;
+            float clockSize = fullscreen ? Math.Max(20, Math.Min(32, w / 60f)) : 16;
+            clock.ForeColor = Color.FromArgb(160, 177, 201);
+            ReplaceFont(prompt, new Font("Microsoft YaHei UI", promptSize, FontStyle.Bold));
+            ReplaceFont(clock, new Font("Consolas", clockSize, FontStyle.Regular));
+            ReplaceFont(caption, new Font("Microsoft YaHei UI", fullscreen ? 12 : 10));
             ReplaceFont(hint, new Font("Microsoft YaHei UI", fullscreen ? 11 : 9));
-            int middle = (int)(h * (fullscreen ? .42 : .33));
-            caption.SetBounds(20, middle - (int)(h * .15), w - 40, 32);
-            clock.SetBounds(10, middle - (int)(h * .08), w - 20, (int)(h * .22));
-            completion.SetBounds(20, middle + (int)(h * .15), w - 40, 26);
-            progress.SetBounds(w / 5, middle + (int)(h * .23), (int)(w * .60 * Math.Max(0, 1 - stopwatch.Elapsed.TotalMilliseconds / duration.TotalMilliseconds)), 3);
-            prompt.SetBounds(w / 10, middle + (int)(h * .28), w * 8 / 10, (int)(h * (fullscreen ? .17 : .16)));
+            int middle = (int)(h * (fullscreen ? .42 : .37));
+            caption.SetBounds(20, middle - (int)(h * .26), w - 40, 32);
+            prompt.SetBounds(w / 10, middle - (int)(h * .18), w * 8 / 10, (int)(h * (fullscreen ? .25 : .22)));
+            clock.SetBounds(10, middle + (int)(h * .09), w - 20, (int)(h * .11));
+            completion.SetBounds(20, middle + (int)(h * .21), w - 40, 26);
+            progress.SetBounds(w / 5, middle + (int)(h * .27), (int)(w * .60 * Math.Max(0, 1 - stopwatch.Elapsed.TotalMilliseconds / duration.TotalMilliseconds)), 3);
             hint.SetBounds(20, h - (fullscreen ? 64 : 106), w - 40, 30);
             if (!fullscreen)
             {

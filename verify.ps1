@@ -41,11 +41,13 @@ try {
     Assert ($countdown.TopMost -and $countdown.FormBorderStyle -eq 'None') 'Fullscreen is borderless and topmost'
     Pump 150
     # Avoid DrawToBitmap on the live fullscreen window: it pumps timer messages.
+    Assert ((Field $countdown 'prompt').Font.Size -gt (Field $countdown 'clock').Font.Size) 'Fullscreen emphasizes prompt over clock'
     $watch = Field $countdown 'stopwatch'
     $before = $watch.ElapsedMilliseconds
     $msg = [Windows.Forms.Message]::Create($form.Handle, 0x0312, [IntPtr]0x4A17, [IntPtr]0)
     $type.GetMethod('WndProc', $flags).Invoke($form, @($msg)) | Out-Null
     Assert ($countdown.FormBorderStyle -eq 'Sizable') 'Alt+G handler switches to small window'
+    Assert ((Field $countdown 'prompt').Font.Size -gt (Field $countdown 'clock').Font.Size) 'Small window emphasizes prompt over clock'
     Pump 200
     Assert ($watch.IsRunning -and $watch.ElapsedMilliseconds -gt $before) 'Countdown continues without resetting in small window'
     # Window transitions are verified through their live state.

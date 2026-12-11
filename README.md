@@ -8,6 +8,8 @@
 
 前往 [Releases](https://github.com/rossiiloveyou-crypto/AutoShutdown/releases/latest) 下载 AutoShutdown.exe，或下载 ZIP 解压后运行。适用于 Windows 10 / 11，需要 .NET Framework 4.8。程序免安装，图标已内嵌，不需要额外资源文件。
 
+**v1.0.1：**倒计时页面优先突出提示文字，倒计时调整为较小的辅助显示。
+
 ![配置界面](configuration.png)
 
 ## 使用
